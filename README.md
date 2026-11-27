@@ -80,11 +80,6 @@ takes the one byte held for it or moves the message once. The connection to
 the collector is kept between exports, so a handshake, TLS's included, is
 paid once and not per export.
 
-## Toolchain
-
-`rust-toolchain.toml` pins the toolchain for the whole estate. Do not change it
-here.
-
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
