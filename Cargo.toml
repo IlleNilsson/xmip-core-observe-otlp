@@ -14,32 +14,32 @@ path = "src/lib.rs"
 # A Technology depends on its parent Capability, never the reverse
 # (repository-model.md). The snapshot and the figures an export writes are
 # observe's; this crate writes them as OTLP and names none of its own.
-observe = { package = "xmip-core-observe", git = "https://github.com/IlleNilsson/xmip-core-observe", branch = "main" }
+observe = { workspace = true }
 # The protobuf wire format, written and walked: the one writer the estate
 # has, not prost.
-message = { package = "xmip-core-message", git = "https://github.com/IlleNilsson/xmip-core-message", branch = "main" }
+message = { workspace = true }
 # The varint a collector's partial success counts its rejected points in.
-codec = { package = "xmip-core-library-codec", git = "https://github.com/IlleNilsson/xmip-core-library-codec", branch = "main" }
+codec = { workspace = true }
 # The collector's URL (`net::Endpoint`) and the request and answer HTTP
 # carries (`net::http`).
-net = { package = "xmip-core-library-net", git = "https://github.com/IlleNilsson/xmip-core-library-net", branch = "main" }
+net = { workspace = true }
 # The connection to the collector and the version it speaks: HTTP/2 where
 # ALPN agrees it, HTTP/1.1 otherwise, TLS through xmip-core-library-tls
 # (`endpoint::exchange`). Not a second client.
-transport-http = { package = "xmip-core-transport-http", git = "https://github.com/IlleNilsson/xmip-core-transport-http", branch = "main", features = ["tls"] }
+transport-http = { workspace = true, features = ["tls"] }
 # The Clock the exporter is started with, the node's, which its HTTP/2
 # connection counts a collector's frames in a span on (ADR-0068, amendment
 # 2026-11-17).
-xcore = { package = "xmip-core", git = "https://github.com/IlleNilsson/xmip-core", branch = "main" }
+xcore = { workspace = true }
 
 [dev-dependencies]
 # The test cluster's names, from its `cluster.xmip` (`configure::fixture`).
-configure = { package = "xmip-core-configure", git = "https://github.com/IlleNilsson/xmip-core-configure", branch = "main", features = ["test-support"] }
+configure = { workspace = true, features = ["test-support"] }
 # The Clock a test steps (`xcore::clock::Stepped`).
-xcore = { package = "xmip-core", git = "https://github.com/IlleNilsson/xmip-core", branch = "main", features = ["test-support"] }
+xcore = { workspace = true, features = ["test-support"] }
 # The collector that floods PINGs either side of a span, which the
 # exporter's connection is held to (`net::fixture::pinging::answering`).
-net = { package = "xmip-core-library-net", git = "https://github.com/IlleNilsson/xmip-core-library-net", branch = "main", features = ["test-support"] }
+net = { workspace = true, features = ["test-support"] }
 
 [lints]
 workspace = true
