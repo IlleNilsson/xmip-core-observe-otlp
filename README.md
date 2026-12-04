@@ -3,7 +3,7 @@
 OTLP exporter: a node's moods, severities and counted figures as
 OpenTelemetry metrics, sent to an operator's collector over OTLP/HTTP in
 protobuf. A technology of
-[xmip-core-observe](https://github.com/IlleNilsson/xmip-core-observe).
+[xmip-core-observe](https://github.com/xmip-io/xmip-core-observe).
 
 ## What is sent
 
@@ -83,6 +83,6 @@ paid once and not per export.
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`. The tests stand a collector up on loopback, walk
+`xmip-io/.github@v1`. The tests stand a collector up on loopback, walk
 what it received by the specification's field numbers with the estate's
 protobuf walker, and send over HTTP/1.1 and HTTP/2.

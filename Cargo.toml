@@ -3,7 +3,7 @@ name = "xmip-core-observe-otlp"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-observe-otlp"
+repository = "https://github.com/xmip-io/xmip-core-observe-otlp"
 description = "OTLP exporter: a node's moods, severities and counted figures as OpenTelemetry metrics, protobuf over OTLP/HTTP (POST /v1/metrics) on every published change, HTTP/2 where the collector agrees it by ALPN and HTTPS through xmip-core-library-tls, from a thread of its own. A xmip-core-observe technology."
 publish.workspace = true
 
