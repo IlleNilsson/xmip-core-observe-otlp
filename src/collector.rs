@@ -189,7 +189,17 @@ fn every_figure_reaches_the_collector_by_the_specification_s_field_numbers() {
             "xmip.journeys",
             "xmip.bytes",
             "xmip.retrying",
-            "xmip.failed"
+            "xmip.failed",
+            "xmip.threads",
+            "xmip.threads_most",
+            "xmip.places",
+            "xmip.places_most",
+            "xmip.held_bytes",
+            "xmip.held_bytes_most",
+            "xmip.waiting",
+            "xmip.waited_ms",
+            "xmip.sync_us",
+            "xmip.room_bytes"
         ]
     );
 
@@ -303,7 +313,7 @@ fn an_export_is_posted_in_http_1_1_to_v1_metrics_as_protobuf() {
         posted.header_value("content-type"),
         Some("application/x-protobuf")
     );
-    assert_eq!(read(&posted.body).2.len(), 8);
+    assert_eq!(read(&posted.body).2.len(), observe::FIGURES.len());
     assert_eq!((tally.offered, tally.sent, tally.failed), (1, 1, 0));
 }
 
